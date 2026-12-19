@@ -1,0 +1,6 @@
+Flask
+Werkzeug
+PyMuPDF
+google-genai
+python-dotenv
+gunicorn

@@ -1,0 +1,198 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | LearnLoop{% endblock %}
+
+{% block page_name %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- Welcome section -->
+<section class="welcome-section">
+    <div>
+        <span class="eyebrow">YOUR LEARNING SPACE</span>
+        <h1>Good afternoon, {{ username or "Student" }}.</h1>
+        <p>
+            Every step you take brings you closer to understanding.
+            Let's continue learning.
+        </p>
+    </div>
+
+    <a href="/upload" class="primary-button">
+        + Upload Material
+    </a>
+</section>
+
+
+<!-- Statistics -->
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-heading">
+            <span>Study Materials</span>
+            <span class="stat-icon">▤</span>
+        </div>
+        <h2>{{ dashboard.total_materials }}</h2>
+        <p>Your uploaded documents</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-heading">
+            <span>Quizzes Completed</span>
+            <span class="stat-icon">✎</span>
+        </div>
+        <h2>{{ dashboard.total_quizzes }}</h2>
+        <p>Your learning activity</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-heading">
+            <span>Average Score</span>
+            <span class="stat-icon">↗</span>
+        </div>
+        <h2>{{ "%.0f"|format(dashboard.average_score or 0) }}%</h2>
+        <p>Your average performance</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-heading">
+            <span>Topics Mastered</span>
+            <span class="stat-icon">✓</span>
+        </div>
+        <h2>—</h2>
+        <p>Progress tracking coming soon</p>
+    </div>
+
+</section>
+
+
+<!-- Main dashboard content -->
+<div class="dashboard-grid">
+
+    <!-- Continue learning -->
+    <section class="dashboard-panel continue-panel">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">YOUR LEARNING JOURNEY</span>
+                <h2>Continue Learning</h2>
+            </div>
+
+            <a href="/materials" class="text-link">
+                View all →
+            </a>
+        </div>
+
+        {% if dashboard.recent_materials %}
+
+            {% for material in dashboard.recent_materials[:2] %}
+
+            <div class="learning-item">
+
+                <div class="material-icon">P</div>
+
+                <div class="learning-info">
+                    <h3>{{ material.filename }}</h3>
+                    <p>{{ material.page_count }} pages</p>
+                    <small>Uploaded: {{ material.uploaded_at }}</small>
+                </div>
+
+                <a href="/materials" class="secondary-button">
+                    View
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-materials">
+                <h3>No materials yet</h3>
+                <p>Upload your first PDF to begin learning.</p>
+                <a href="/upload" class="primary-button">
+                    Upload Material
+                </a>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- Topics to improve -->
+    <section class="dashboard-panel topics-panel">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">PERSONALIZED PRACTICE</span>
+                <h2>Focus Areas</h2>
+            </div>
+        </div>
+
+        <div class="topic-item">
+            <div>
+                <h3>Learning insights</h3>
+                <p>Your weak and strong topics will appear here.</p>
+            </div>
+        </div>
+
+        <p>
+            Complete quizzes to help LearnLoop understand
+            which topics need more practice.
+        </p>
+
+        <a href="/progress" class="text-link">
+            View learning progress →
+        </a>
+
+    </section>
+
+</div>
+
+
+<!-- Recent materials -->
+<section class="dashboard-panel recent-panel">
+
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">YOUR LIBRARY</span>
+            <h2>Recent Materials</h2>
+        </div>
+
+        <a href="/materials" class="text-link">
+            View all →
+        </a>
+    </div>
+
+    {% if dashboard.recent_materials %}
+
+        {% for material in dashboard.recent_materials %}
+
+        <div class="recent-material">
+
+            <span class="pdf-icon">PDF</span>
+
+            <div class="recent-info">
+                <h3>{{ material.filename }}</h3>
+                <p>{{ material.page_count }} pages · {{ material.uploaded_at }}</p>
+            </div>
+
+            <span class="status-badge">Processed</span>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-materials">
+            <h3>Your library is empty</h3>
+            <p>Uploaded PDF materials will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

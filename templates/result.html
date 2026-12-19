@@ -1,0 +1,132 @@
+
+{% extends "base.html" %}
+
+{% block title %}Quiz Results | LearnLoop{% endblock %}
+{% block page_name %}Quiz Results{% endblock %}
+
+{% block content %}
+<div class="results-page">
+
+    <div class="page-heading">
+        <p class="eyebrow">YOUR LEARNING REPORT</p>
+        <h1>Quiz results</h1>
+        <p class="page-description">
+            Every attempt is another step toward understanding.
+        </p>
+    </div>
+
+    <section class="result-hero">
+        <div class="result-hero-text">
+            <span class="result-label">QUIZ COMPLETED</span>
+            <h2>Great effort. Keep learning!</h2>
+            <p>Introduction to Physics · Vectors and Motion</p>
+        </div>
+
+        <div class="score-circle">
+            <div>
+                <strong id="resultScore">80%</strong>
+                <span>YOUR SCORE</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="result-stats">
+        <div class="result-stat-card">
+            <span class="stat-caption">Correct answers</span>
+            <strong id="correctCount">4 / 5</strong>
+            <small>Questions answered correctly</small>
+        </div>
+
+        <div class="result-stat-card">
+            <span class="stat-caption">Incorrect answers</span>
+            <strong id="incorrectCount">1</strong>
+            <small>Questions to review</small>
+        </div>
+
+        <div class="result-stat-card">
+            <span class="stat-caption">Topics covered</span>
+            <strong>2</strong>
+            <small>Vectors and Motion</small>
+        </div>
+    </section>
+
+    <div class="results-grid">
+
+        <section class="result-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Topic performance</h2>
+                    <p>See which areas need more attention.</p>
+                </div>
+            </div>
+
+            <div class="topic-result">
+                <div class="topic-result-top">
+                    <strong>Vectors</strong>
+                    <span>50%</span>
+                </div>
+                <div class="topic-progress">
+                    <div style="width: 50%"></div>
+                </div>
+                <span class="mastery-badge mastery-practice">
+                    Needs Practice
+                </span>
+            </div>
+
+            <div class="topic-result">
+                <div class="topic-result-top">
+                    <strong>Motion</strong>
+                    <span>100%</span>
+                </div>
+                <div class="topic-progress">
+                    <div style="width: 100%"></div>
+                </div>
+                <span class="mastery-badge mastery-strong">
+                    Strong
+                </span>
+            </div>
+        </section>
+
+        <section class="result-section recommendation-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Recommended next steps</h2>
+                    <p>Your learning plan based on this attempt.</p>
+                </div>
+            </div>
+
+            <div class="recommendation-item">
+                <span class="recommendation-number">01</span>
+                <div>
+                    <strong>Review Vectors</strong>
+                    <p>Revisit magnitude, direction, and scalar versus vector quantities.</p>
+                </div>
+            </div>
+
+            <div class="recommendation-item">
+                <span class="recommendation-number">02</span>
+                <div>
+                    <strong>Practice more questions</strong>
+                    <p>Try additional vector exercises to strengthen your understanding.</p>
+                </div>
+            </div>
+
+            <div class="recommendation-item">
+                <span class="recommendation-number">03</span>
+                <div>
+                    <strong>Continue with Motion</strong>
+                    <p>You performed well in this topic. Keep building on that knowledge.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="result-actions">
+        <a href="/quiz" class="result-primary-btn">Try another quiz →</a>
+        <a href="/progress" class="result-secondary-btn">View my progress</a>
+        <a href="/dashboard" class="result-text-btn">Back to dashboard</a>
+    </div>
+
+</div>
+{% endblock %}

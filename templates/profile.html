@@ -1,0 +1,300 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Profile | LearnLoop{% endblock %}
+{% block page_name %}My Profile{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+
+    <div class="page-heading">
+        <p class="eyebrow">YOUR PERSONAL SPACE</p>
+        <h1>Profile & Settings</h1>
+        <p class="page-description">
+            Manage your account and make LearnLoop feel like yours.
+        </p>
+    </div>
+
+    <!-- PROFILE HEADER -->
+    <section class="profile-hero">
+        <div class="profile-identity">
+            <div class="profile-avatar" id="profileAvatar">S</div>
+            <div>
+                <span class="profile-member-label">LEARNLOOP STUDENT</span>
+                <h2 id="profileDisplayName">Student Name</h2>
+                <p id="profileDisplayEmail">student@example.com</p>
+            </div>
+        </div>
+
+        <div class="profile-status">
+            <span class="status-dot"></span>
+            Account overview
+        </div>
+    </section>
+
+    <div class="profile-layout">
+
+        <!-- LEFT COLUMN -->
+        <div class="profile-main-column">
+
+            <!-- PERSONAL INFORMATION -->
+            <section class="settings-card">
+                <div class="settings-card-heading">
+                    <div>
+                        <span class="settings-icon">♙</span>
+                        <h2>Personal information</h2>
+                        <p>Manage the information displayed on your profile.</p>
+                    </div>
+                </div>
+
+                <form id="profileForm" class="profile-form">
+
+                    <div class="profile-form-grid">
+                        <div class="profile-field">
+                            <label for="fullName">Full name</label>
+                            <input id="fullName" type="text"
+                                placeholder="Enter your full name">
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="username">Username</label>
+                            <input id="username" type="text"
+                                placeholder="Choose a username">
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="email">Email address</label>
+                            <input id="email" type="email"
+                                placeholder="Enter your email">
+                        </div>
+
+                        <div class="profile-field">
+                            <label for="educationLevel">Education level</label>
+                            <select id="educationLevel">
+                                <option value="">Select education level</option>
+                                <option>High School</option>
+                                <option>University</option>
+                                <option>College</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="profile-form-actions">
+                        <button type="submit" class="settings-save-btn">
+                            Save changes
+                        </button>
+                        <span id="profileMessage" aria-live="polite"></span>
+                    </div>
+                </form>
+            </section>
+
+            <!-- APPEARANCE -->
+            <section class="settings-card">
+                <div class="settings-card-heading">
+                    <div>
+                        <span class="settings-icon">◐</span>
+                        <h2>Appearance & themes</h2>
+                        <p>Customize how LearnLoop looks on your screen.</p>
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <h3>Interface theme</h3>
+                    <p>Choose your preferred appearance.</p>
+
+                    <div class="theme-options">
+                        <button type="button" class="theme-choice"
+                            data-theme-choice="light">
+                            <span class="theme-preview light-preview">
+                                <i></i><i></i><i></i>
+                            </span>
+                            <strong>Light</strong>
+                            <span class="theme-check">✓</span>
+                        </button>
+
+                        <button type="button" class="theme-choice"
+                            data-theme-choice="dark">
+                            <span class="theme-preview dark-preview">
+                                <i></i><i></i><i></i>
+                            </span>
+                            <strong>Dark</strong>
+                            <span class="theme-check">✓</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="setting-divider"></div>
+
+                <div class="setting-group">
+                    <h3>Accent color</h3>
+                    <p>Choose the color used for buttons and highlights.</p>
+
+                    <div class="accent-options">
+                        <button type="button" class="accent-choice"
+                            data-accent="green" aria-label="Forest green">
+                            <span style="background:#315D49"></span>
+                            <small>Forest</small>
+                        </button>
+
+                        <button type="button" class="accent-choice"
+                            data-accent="blue" aria-label="Ocean blue">
+                            <span style="background:#356A9A"></span>
+                            <small>Ocean</small>
+                        </button>
+
+                        <button type="button" class="accent-choice"
+                            data-accent="purple" aria-label="Royal purple">
+                            <span style="background:#7655A6"></span>
+                            <small>Violet</small>
+                        </button>
+
+                        <button type="button" class="accent-choice"
+                            data-accent="orange" aria-label="Warm orange">
+                            <span style="background:#B66A36"></span>
+                            <small>Amber</small>
+                        </button>
+
+                        <button type="button" class="accent-choice"
+                            data-accent="rose" aria-label="Rose pink">
+                            <span style="background:#B65D79"></span>
+                            <small>Rose</small>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="setting-divider"></div>
+
+                <div class="setting-group">
+                    <div class="setting-inline">
+                        <div>
+                            <h3>Compact layout</h3>
+                            <p>Reduce spacing between interface elements.</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="compactToggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="appearance-preview">
+                    <span>LIVE PREVIEW</span>
+                    <div class="preview-window">
+                        <div class="preview-window-top">
+                            <i></i><i></i><i></i>
+                        </div>
+                        <div class="preview-window-body">
+                            <div class="preview-sidebar"></div>
+                            <div class="preview-content">
+                                <div class="preview-line"></div>
+                                <div class="preview-line short"></div>
+                                <div class="preview-button"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Your selections are applied throughout LearnLoop.</p>
+                </div>
+
+                <button type="button" class="reset-settings-btn"
+                    id="resetAppearance">
+                    Reset appearance
+                </button>
+            </section>
+
+            <!-- LEARNING PREFERENCES -->
+            <section class="settings-card">
+                <div class="settings-card-heading">
+                    <div>
+                        <span class="settings-icon">✧</span>
+                        <h2>Learning preferences</h2>
+                        <p>Adjust your preferred learning experience.</p>
+                    </div>
+                </div>
+
+                <div class="preference-field">
+                    <label for="learningGoal">Daily learning goal</label>
+                    <select id="learningGoal">
+                        <option value="15">15 minutes</option>
+                        <option value="30" selected>30 minutes</option>
+                        <option value="45">45 minutes</option>
+                        <option value="60">1 hour</option>
+                        <option value="90">1 hour 30 minutes</option>
+                    </select>
+                </div>
+
+                <div class="preference-field">
+                    <label for="difficultyPreference">Preferred difficulty</label>
+                    <select id="difficultyPreference">
+                        <option>Beginner</option>
+                        <option selected>Intermediate</option>
+                        <option>Advanced</option>
+                        <option>Adaptive</option>
+                    </select>
+                </div>
+
+                <div class="setting-inline notification-setting">
+                    <div>
+                        <h3>Learning reminders</h3>
+                        <p>Receive reminders to continue studying.</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="reminderToggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <button type="button" class="settings-save-btn"
+                    id="savePreferences">
+                    Save preferences
+                </button>
+                <span id="preferencesMessage" aria-live="polite"></span>
+            </section>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <aside class="profile-side-column">
+
+            <section class="settings-card account-card">
+                <span class="settings-icon">♧</span>
+                <h2>Account overview</h2>
+                <p>Your LearnLoop account information.</p>
+
+                <div class="account-detail">
+                    <span>Account type</span>
+                    <strong>Student</strong>
+                </div>
+
+                <div class="account-detail">
+                    <span>Account status</span>
+                    <strong class="account-active">Active</strong>
+                </div>
+
+                <div class="account-detail">
+                    <span>Member since</span>
+                    <strong>Not available</strong>
+                </div>
+            </section>
+
+            <section class="settings-card security-card">
+                <span class="settings-icon">♢</span>
+                <h2>Security</h2>
+                <p>Keep your account protected.</p>
+
+                <div class="security-placeholder">
+                    <strong>Password settings</strong>
+                    <span>Password management will be available after account authentication is connected.</span>
+                </div>
+            </section>
+
+            <section class="settings-card support-card">
+                <span class="settings-icon">?</span>
+                <h2>Need help?</h2>
+                <p>LearnLoop is designed to make learning easier. More account support tools will be added soon.</p>
+            </section>
+
+        </aside>
+    </div>
+</div>
+{% endblock %}

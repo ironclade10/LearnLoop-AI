@@ -1,0 +1,125 @@
+
+{% extends "base.html" %}
+
+{% block title %}Upload Material | LearnLoop{% endblock %}
+
+{% block page_name %}Upload Material{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+    <div>
+        <span class="eyebrow">START LEARNING</span>
+        <h1>Upload your materials.</h1>
+        <p>Bring your study notes and let LearnLoop help you understand them better.</p>
+    </div>
+</section>
+
+<section class="upload-layout">
+
+    <div class="upload-main">
+
+        <div class="upload-panel">
+
+            <div class="upload-heading">
+                <h2>Choose your study material</h2>
+                <p>Upload a PDF document from your computer.</p>
+            </div>
+
+            <div class="drop-zone" id="dropZone">
+
+                <div class="upload-cloud">↑</div>
+
+                <h3>Drag and drop your PDF here</h3>
+
+                <p>or browse files from your computer</p>
+
+                <label for="pdfInput" class="primary-button browse-button">
+                    Browse Files
+                </label>
+
+                <input
+                    type="file"
+                    id="pdfInput"
+                    accept=".pdf,application/pdf"
+                    hidden
+                >
+
+                <small>PDF documents only</small>
+
+            </div>
+
+            <div class="selected-file" id="selectedFile" hidden>
+
+                <div class="file-symbol">PDF</div>
+
+                <div class="file-information">
+                    <h3 id="fileName">Document.pdf</h3>
+                    <p id="fileSize">0 MB</p>
+                </div>
+
+                <button type="button" id="removeFile" class="remove-file">
+                    ✕
+                </button>
+
+            </div>
+
+            <div class="upload-actions">
+                <button type="button" id="uploadButton" class="primary-button" disabled>
+                    Continue
+                </button>
+            </div>
+
+            <p class="upload-message" id="uploadMessage">
+                Select a PDF to continue.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <aside class="upload-sidebar">
+
+        <div class="upload-tip">
+            <span class="tip-icon">✦</span>
+            <h3>What happens next?</h3>
+
+            <div class="tip-step">
+                <span>01</span>
+                <div>
+                    <strong>Text extraction</strong>
+                    <p>LearnLoop reads the content of your PDF.</p>
+                </div>
+            </div>
+
+            <div class="tip-step">
+                <span>02</span>
+                <div>
+                    <strong>AI analysis</strong>
+                    <p>Important topics are identified.</p>
+                </div>
+            </div>
+
+            <div class="tip-step">
+                <span>03</span>
+                <div>
+                    <strong>Quiz generation</strong>
+                    <p>Questions are created from your materials.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="upload-notice">
+            <strong>Before uploading</strong>
+            <p>
+                Make sure your PDF contains readable text.
+                Scanned documents may require additional text recognition.
+            </p>
+        </div>
+
+    </aside>
+
+</section>
+
+{% endblock %}

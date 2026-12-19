@@ -1,0 +1,187 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Materials | LearnLoop{% endblock %}
+
+{% block page_name %}My Materials{% endblock %}
+
+{% block content %}
+
+<section class="welcome-section">
+    <div>
+        <span class="eyebrow">YOUR STUDY LIBRARY</span>
+        <h1>My Materials</h1>
+        <p>All your study resources, organized in one place.</p>
+    </div>
+
+    <a href="/upload" class="primary-button">
+        + Upload Material
+    </a>
+</section>
+
+
+<!-- Search and filters -->
+
+<section class="materials-toolbar">
+
+    <input
+        type="text"
+        id="materialSearch"
+        placeholder="Search your materials..."
+    >
+
+    <select id="subjectFilter">
+        <option value="all">All Subjects</option>
+        <option value="biology">Biology</option>
+        <option value="physics">Physics</option>
+        <option value="chemistry">Chemistry</option>
+        <option value="mathematics">Mathematics</option>
+    </select>
+
+</section>
+
+
+<!-- Dynamic Materials -->
+
+<section class="materials-grid" id="materialsGrid">
+
+    {% for material in materials %}
+
+    <article class="material-card"
+             data-subject="{{ material.filename.rsplit('.', 1)[0].split('_')[0].lower() }}">
+
+        <div class="material-card-top">
+            <div class="large-pdf-icon">PDF</div>
+            <span class="status-badge">Processed</span>
+        </div>
+
+        <h3>{{ material.filename }}</h3>
+
+        <p>
+            PDF · {{ material.page_count }} pages
+        </p>
+
+        <div class="material-details">
+            <span>
+                Uploaded {{ material.uploaded_at }}
+            </span>
+            <span>PDF document</span>
+        </div>
+
+        <div class="material-actions">
+
+            <button
+                type="button"
+                class="secondary-button view-material"
+                data-material-id="{{ material.material_id }}">
+                View
+            </button>
+
+            <a
+                href="/quiz?material_id={{ material.material_id }}"
+                class="primary-button">
+                Generate Quiz
+            </a>
+
+        </div>
+
+    </article>
+
+    {% else %}
+
+    <div class="empty-materials">
+        <div class="large-pdf-icon">PDF</div>
+        <h3>No materials yet</h3>
+        <p>Upload your first study PDF to start building your library.</p>
+
+        <a href="/upload" class="primary-button">
+            Upload Your First Material
+        </a>
+    </div>
+
+    {% endfor %}
+
+</section>
+
+
+<p class="no-materials" id="noMaterials" hidden>
+    No matching materials found.
+</p>
+
+
+<!-- Material viewer -->
+
+<div id="materialViewer" class="material-viewer" hidden>
+
+    <div class="material-viewer-content">
+
+        <button
+            type="button"
+            id="closeMaterialViewer"
+            class="remove-file">
+            ✕
+        </button>
+
+        <h2 id="viewerTitle">Material</h2>
+
+        <pre id="materialText">Loading material...</pre>
+
+    </div>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const viewer = document.getElementById("materialViewer");
+    const viewerTitle = document.getElementById("viewerTitle");
+    const materialText = document.getElementById("materialText");
+    const closeViewer = document.getElementById("closeMaterialViewer");
+
+    document.querySelectorAll(".view-material").forEach(button => {
+
+        button.addEventListener("click", async () => {
+
+            const materialId = button.dataset.materialId;
+
+            viewer.hidden = false;
+            viewerTitle.textContent = "Loading...";
+            materialText.textContent = "Extracting saved material text...";
+
+            try {
+
+                const response = await fetch(
+                    `/api/materials/${materialId}`
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Could not load material.");
+                }
+
+                viewerTitle.textContent = data.filename;
+                materialText.textContent = data.extracted_text;
+
+            } catch (error) {
+
+                viewerTitle.textContent = "Error";
+                materialText.textContent = error.message;
+
+            }
+
+        });
+
+    });
+
+    if (closeViewer) {
+        closeViewer.addEventListener("click", () => {
+            viewer.hidden = true;
+        });
+    }
+
+});
+</script>
+
+{% endblock %}

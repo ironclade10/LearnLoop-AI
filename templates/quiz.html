@@ -1,0 +1,181 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Quiz | LearnLoop{% endblock %}
+{% block page_name %}My Quizzes{% endblock %}
+
+{% block content %}
+
+<div class="quiz-page">
+
+    <div class="page-heading quiz-heading">
+        <div>
+            <p class="eyebrow">AI PERSONALIZED LEARNING</p>
+            <h1>Let's practice.</h1>
+            <p class="page-description">
+                Test your understanding of your uploaded study material.
+            </p>
+        </div>
+
+        <a href="{{ url_for('materials') }}" class="text-link">
+            ← Back to materials
+        </a>
+    </div>
+
+    <div class="quiz-overview">
+        <div>
+            <span class="overview-label">CURRENT QUIZ</span>
+            <h2 id="materialName">{{ material_name }}</h2>
+            <p>AI Generated · Practice Quiz</p>
+        </div>
+
+        <div class="quiz-meta">
+            <span><span class="meta-dot"></span> Personalized</span>
+            <span id="totalQuestions">5 Questions</span>
+        </div>
+    </div>
+
+    <div id="quizLoading" class="question-panel">
+        <h2>Preparing your quiz...</h2>
+        <p id="loadingMessage">
+            Gemini is analyzing your study material and creating questions.
+        </p>
+        <p>Please wait a moment.</p>
+    </div>
+
+    <div id="quizError" class="question-panel" hidden>
+        <h2>We couldn't create your quiz.</h2>
+        <p id="errorMessage"></p>
+        <button type="button" class="quiz-primary-btn" id="retryQuiz">
+            Try again
+        </button>
+    </div>
+
+    <div id="quizInterface" hidden>
+
+        <div class="quiz-layout">
+
+            <section class="question-panel">
+
+                <div class="question-top">
+                    <span id="questionNumber">QUESTION 01 / 05</span>
+                    <span id="questionProgressText">0 of 5 answered</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="questionProgress"></div>
+                </div>
+
+                <div class="question-content">
+
+                    <span class="question-topic" id="questionTopic">
+                        TOPIC
+                    </span>
+
+                    <h2 id="questionText"></h2>
+
+                    <p class="question-instruction">
+                        Select the correct answer below.
+                    </p>
+
+                    <div class="answer-options" id="answerOptions"></div>
+
+                </div>
+
+                <div class="question-footer">
+
+                    <button type="button"
+                        class="quiz-secondary-btn"
+                        id="previousQuestion"
+                        disabled>
+                        ← Previous
+                    </button>
+
+                    <button type="button"
+                        class="quiz-primary-btn"
+                        id="nextQuestion">
+                        Next question →
+                    </button>
+
+                    <button type="button"
+                        class="quiz-primary-btn"
+                        id="submitQuiz"
+                        hidden>
+                        Submit quiz →
+                    </button>
+
+                </div>
+
+                <p class="quiz-message" id="quizMessage"
+                    aria-live="polite"></p>
+
+            </section>
+
+            <aside class="question-sidebar">
+
+                <div class="question-nav-card">
+
+                    <h3>Question navigator</h3>
+
+                    <p>Choose a question to jump to it.</p>
+
+                    <div class="question-grid" id="questionGrid"></div>
+
+                    <div class="navigator-legend">
+                        <span><i class="legend-current"></i> Current</span>
+                        <span><i class="legend-answered"></i> Answered</span>
+                        <span><i class="legend-empty"></i> Unanswered</span>
+                    </div>
+
+                </div>
+
+                <div class="quiz-tip-card">
+                    <span class="tip-icon">✦</span>
+                    <h3>Learning tip</h3>
+                    <p>
+                        Think about the concept before choosing your answer.
+                        You can move between questions before submitting.
+                    </p>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+    <div id="quizResults" class="question-panel" hidden>
+
+        <p class="eyebrow">YOUR LEARNING RESULTS</p>
+
+        <h2>Quiz completed!</h2>
+
+        <div class="result-score">
+            <span id="resultScore">0%</span>
+            <p id="resultCorrect">0 out of 0 correct</p>
+        </div>
+
+        <h3>Topic performance</h3>
+        <div id="topicResults"></div>
+
+        <h3>Personalized recommendations</h3>
+        <div id="recommendationResults"></div>
+
+        <h3>Answer explanations</h3>
+        <div id="answerReview"></div>
+
+        <a href="{{ url_for('materials') }}" class="quiz-primary-btn">
+            Back to materials
+        </a>
+
+    </div>
+
+</div>
+
+<div id="quizConfig"
+     data-material-id="{{ material_id }}">
+</div>
+
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+
+{% endblock %}

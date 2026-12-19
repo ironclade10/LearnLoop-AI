@@ -1,0 +1,352 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Progress | LearnLoop{% endblock %}
+
+{% block content %}
+
+<style>
+    .progress-page {
+        padding: 25px;
+        color: var(--text-primary, #f1f5f9);
+    }
+
+    .progress-header {
+        margin-bottom: 25px;
+    }
+
+    .progress-header h1 {
+        font-size: 28px;
+        margin-bottom: 8px;
+    }
+
+    .progress-header p {
+        color: #94a3b8;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card, .progress-section {
+        background: var(--card-bg, #111827);
+        border: 1px solid var(--border-color, #263244);
+        border-radius: 14px;
+        padding: 22px;
+    }
+
+    .stat-card p {
+        color: #94a3b8;
+        margin-bottom: 12px;
+    }
+
+    .stat-card h2 {
+        font-size: 30px;
+        margin: 0;
+    }
+
+    .progress-section {
+        margin-bottom: 25px;
+    }
+
+    .progress-section h2 {
+        font-size: 19px;
+        margin-bottom: 20px;
+    }
+
+    .topic-item {
+        margin-bottom: 22px;
+    }
+
+    .topic-info {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 9px;
+        flex-wrap: wrap;
+    }
+
+    .topic-name {
+        font-weight: 600;
+    }
+
+    .topic-score {
+        color: #94a3b8;
+    }
+
+    .progress-track {
+        height: 9px;
+        background: #263244;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        border-radius: 20px;
+        background: #10b981;
+    }
+
+    .mastery {
+        font-size: 12px;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: #263244;
+    }
+
+    .mastery.strong {
+        color: #34d399;
+    }
+
+    .mastery.practice {
+        color: #fbbf24;
+    }
+
+    .mastery.weak {
+        color: #fb7185;
+    }
+
+    .topic-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+    }
+
+    .summary-card {
+        background: #172033;
+        border-radius: 10px;
+        padding: 18px;
+    }
+
+    .summary-card h3 {
+        font-size: 25px;
+        margin: 8px 0;
+    }
+
+    .summary-card p {
+        color: #94a3b8;
+    }
+
+    .attempts-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .attempts-table th,
+    .attempts-table td {
+        text-align: left;
+        padding: 14px 10px;
+        border-bottom: 1px solid #263244;
+    }
+
+    .attempts-table th {
+        color: #94a3b8;
+        font-size: 13px;
+    }
+
+    .attempts-table td {
+        font-size: 14px;
+    }
+
+    .empty-state {
+        color: #94a3b8;
+        text-align: center;
+        padding: 25px;
+    }
+
+    @media (max-width: 650px) {
+        .progress-page {
+            padding: 15px;
+        }
+
+        .attempts-table {
+            min-width: 550px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+    }
+</style>
+
+<div class="progress-page">
+
+    <!-- HEADER -->
+    <div class="progress-header">
+        <h1>My Learning Progress</h1>
+        <p>Track your performance and see how much you've improved.</p>
+    </div>
+
+    <!-- OVERVIEW STATISTICS -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Quizzes</p>
+            <h2>{{ overview.total_quizzes }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Average Score</p>
+            <h2>{{ overview.average_score }}%</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Questions</p>
+            <h2>{{ overview.total_questions }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Correct Answers</p>
+            <h2>{{ overview.correct_answers }}</h2>
+        </div>
+
+    </div>
+
+    <!-- TOPIC PERFORMANCE -->
+    <div class="progress-section">
+
+        <h2>Topic Performance</h2>
+
+        {% if topics %}
+
+            {% for topic in topics %}
+
+                <div class="topic-item">
+
+                    <div class="topic-info">
+
+                        <span class="topic-name">
+                            {{ topic.topic }}
+                        </span>
+
+                        <span class="topic-score">
+                            {{ topic.average_score }}%
+                            · {{ topic.attempts }} attempts
+                        </span>
+
+                    </div>
+
+                    <div class="topic-info">
+
+                        <span class="mastery
+                            {% if topic.mastery == 'Strong' %}
+                                strong
+                            {% elif topic.mastery == 'Needs Practice' %}
+                                practice
+                            {% else %}
+                                weak
+                            {% endif %}
+                        ">
+                            {{ topic.mastery }}
+                        </span>
+
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill style="width: {{ [[topic.average_score, 100]|min, 0]|max }}%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-state">
+                You haven't completed any quizzes yet.
+                Your topic performance will appear here.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- STRONG AND WEAK TOPICS -->
+    <div class="progress-section">
+
+        <h2>Learning Overview</h2>
+
+        <div class="topic-summary">
+
+            <div class="summary-card">
+                <p>Strong Topics</p>
+                <h3>{{ strong_topics }}</h3>
+                <p>Topics with scores of 80% or above.</p>
+            </div>
+
+            <div class="summary-card">
+                <p>Topics Needing Attention</p>
+                <h3>{{ weak_topics }}</h3>
+                <p>Topics with scores below 50%.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RECENT QUIZ ATTEMPTS -->
+    <div class="progress-section">
+
+        <h2>Recent Quiz Attempts</h2>
+
+        {% if recent_attempts %}
+
+            <div class="table-wrapper">
+
+                <table class="attempts-table">
+
+                    <thead>
+                        <tr>
+                            <th>Material</th>
+                            <th>Score</th>
+                            <th>Correct Answers</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for attempt in recent_attempts %}
+
+                            <tr>
+
+                                <td>{{ attempt.filename }}</td>
+
+                                <td>{{ attempt.score }}%</td>
+
+                                <td>
+                                    {{ attempt.correct_answers }}
+                                    / {{ attempt.total_questions }}
+                                </td>
+
+                                <td>{{ attempt.attempted_at }}</td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                No quiz attempts yet. Complete a quiz to see your results here.
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

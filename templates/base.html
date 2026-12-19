@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}LearnLoop{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">L</div>
+            <span class="logo-text">LearnLoop</span>
+        </div>
+
+        <div class="nav-label">MENU</div>
+
+        <nav class="navigation">
+
+            <a href="/dashboard" class="nav-item">
+                <span class="nav-icon">⌂</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="/materials" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span class="nav-text">My Materials</span>
+            </a>
+
+            <a href="/upload" class="nav-item">
+                <span class="nav-icon">＋</span>
+                <span class="nav-text">Upload Material</span>
+            </a>
+
+            <a href="/quiz" class="nav-item">
+                <span class="nav-icon">✎</span>
+                <span class="nav-text">My Quizzes</span>
+            </a>
+
+            <a href="/progress" class="nav-item">
+                <span class="nav-icon">↗</span>
+                <span class="nav-text">My Progress</span>
+            </a>
+
+        </nav>
+
+        <div class="nav-bottom">
+
+            <div class="nav-label">ACCOUNT</div>
+
+            <a href="/profile" class="nav-item">
+                <span class="nav-icon">○</span>
+                <span class="nav-text">My Profile</span>
+            </a>
+
+            <a href="/signin" class="nav-item">
+                <span class="nav-icon">⇥</span>
+                <span class="nav-text">Sign Out</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main application -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <div class="breadcrumb">
+                LearnLoop <span>/</span>
+                {% block page_name %}Dashboard{% endblock %}
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="notification">♧</div>
+
+                <div class="user-profile">
+                    <div class="avatar">S</div>
+
+                    <div class="user-info">
+                        <strong>Student</strong>
+                        <small>Learning Account</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="page-content">
+            {% block content %}
+            {% endblock %}
+        </section>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
