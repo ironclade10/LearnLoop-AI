@@ -1,5 +1,5 @@
 # LearnLoop-AI
-`🌐 Live Website: https://`
+`🌐 Live https://https://learnloop-ai-ijom.onrender.com/`
 ### Learn smarter. Understand better. Keep improving.
 
 ## About the Project
